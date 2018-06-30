@@ -1,4 +1,4 @@
-In this page, the documentation of the API regarding the Service Level Agreement Templates (SLAs) storage is provided.
+In this page, the documentation of the API regarding the Service Level Agreement Templates (SLAs) storage is provided. Last but not least, the API reference of <base_url> can be found [here](https://github.com/sonata-nfv/tng-cat/wiki/General-Description-of-Catalogues-API#api-reference).
 
 ## POST method
 The POST method provides the upload of SLA template descriptors. The upload of a SLA template descriptor with _json_ or _yml_ extension format is available through a POST endpoint. For example, in order to upload the descriptor _nsd_example.json_, the endpoint is composed as:

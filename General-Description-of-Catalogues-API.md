@@ -6,8 +6,8 @@ Strongly correlated with the environment of deploying the 5GTANGO Catalogues, th
 | Environment | <base_url> |
 | -------------------------- | -------- |
 | Locally | http://localhost:4011 |
-| Pre Integration of 5GTANGO SP | http://pre-int-sp-ath.5gtango.eu:4011 |
-| Pre Integration of 5GTANGO V&V | http://pre-int-vnv-bcn.5gtango.eu:4011 |
+| Pre-Integration of 5GTANGO SP | http://pre-int-sp-ath.5gtango.eu:4011 |
+| Pre-Integration of 5GTANGO V&V | http://pre-int-vnv-bcn.5gtango.eu:4011 |
 | Integration of 5GTANGO SP | http://int-sp-ath.5gtango.eu:4011 |
 | Integration of 5GTANGO V&V | http://int-vnv-bcn.5gtango.eu:4011 |
 

@@ -6,16 +6,16 @@ In this page, examples are provided for the usage of the 5GTANGO Catalogue. Belo
 
 | Action | HTTP Method | Endpoint |
 | -------------------------- | -------- | --------------------------------------- |
-| List all the available descriptors | `GET` | `/api/v2/{collection}` |
-| List all descriptors matching a specific filter(s)  | `GET` | `/api/v2/{collection}?{attributeName}={value}` |
-| List only the last version for all descriptors | `GET` | `/api/v2/{collection}?version=last` |
-| List a descriptor using the UUID | `GET` | `/api/v2/{collection}/{id}` |
-| Store a descriptor in the Catalogue | `POST` | `/api/v2/{collection}` |
-| Update a descriptor using the naming triplet, i.e., name, vendor & version | `PUT` | `/api/v2/{collection}` |
-| Update a descriptor using the UUID | `PUT` | `/api/v2/{collection}/{id}` |
-| Set status of a descriptor using the UUID | `PUT` | `/api/v2/{collection}/{id}` |
-| Delete a descriptor using the naming triplet, i.e., name, vendor & version | `DELETE` | `/api/v2/{collection}` |
-| Delete a descriptor using the UUID | `DELETE` | `/api/v2/{collection}/{id}` |
+| List all the available descriptors | `GET` | `<base URL>/api/v2/{collection}` |
+| List all descriptors matching a specific filter(s)  | `GET` | `<base URL>/api/v2/{collection}?{attributeName}={value}` |
+| List only the last version for all descriptors | `GET` | `<base URL>/api/v2/{collection}?version=last` |
+| List a descriptor using the UUID | `GET` | `<base URL>/api/v2/{collection}/{id}` |
+| Store a descriptor in the Catalogue | `POST` | `<base URL>/api/v2/{collection}` |
+| Update a descriptor using the naming triplet, i.e., name, vendor & version | `PUT` | `<base URL>/api/v2/{collection}` |
+| Update a descriptor using the UUID | `PUT` | `<base URL>/api/v2/{collection}/{id}` |
+| Set status of a descriptor using the UUID | `PUT` | `<base URL>/api/v2/{collection}/{id}` |
+| Delete a descriptor using the naming triplet, i.e., name, vendor & version | `DELETE` | `<base URL>/api/v2/{collection}` |
+| Delete a descriptor using the UUID | `DELETE` | `<base URL>/api/v2/{collection}/{id}` |
 
 where {`collection`} is one of `network-services`, `vnfs`, `packages`, `slas/template-descriptors`, `tests`, `nsts`, `policies`, denoting the MongoDB collection of each grouping. More specifically, examples are provided below
 

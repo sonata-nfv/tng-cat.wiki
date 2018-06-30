@@ -6,16 +6,16 @@ In this page, examples are provided for the usage of the 5GTANGO Catalogue. Belo
 
 | Action | HTTP Method | Endpoint |
 | -------------------------- | -------- | --------------------------------------- |
-| List all the available descriptors | `GET` | `/api/catalogues/v2/{collection}` |
-| List all descriptors matching a specific filter(s)  | `GET` | `/api/catalogues/v2/{collection}?{attributeName}={value}` |
-| List only the last version for all descriptors | `GET` | `/api/catalogues/v2/{collection}?version=last` |
-| List a descriptor using the UUID | `GET` | `/api/catalogues/v2/{collection}/{id}` |
-| Store a descriptor in the Catalogue | `POST` | `/api/catalogues/v2/{collection}` |
-| Update a descriptor using the naming triplet, i.e., name, vendor & version | `PUT` | `/api/catalogues/v2/{collection}` |
-| Update a descriptor using the UUID | `PUT` | `/api/catalogues/v2/{collection}/{id}` |
-| Set status of a descriptor using the UUID | `PUT` | `/api/catalogues/v2/{collection}/{id}` |
-| Delete a descriptor using the naming triplet, i.e., name, vendor & version | `DELETE` | `/api/catalogues/v2/{collection}` |
-| Delete a descriptor using the UUID | `DELETE` | `/api/catalogues/v2/{collection}/{id}` |
+| List all the available descriptors | `GET` | `/api/v2/{collection}` |
+| List all descriptors matching a specific filter(s)  | `GET` | `/api/v2/{collection}?{attributeName}={value}` |
+| List only the last version for all descriptors | `GET` | `/api/v2/{collection}?version=last` |
+| List a descriptor using the UUID | `GET` | `/api/v2/{collection}/{id}` |
+| Store a descriptor in the Catalogue | `POST` | `/api/v2/{collection}` |
+| Update a descriptor using the naming triplet, i.e., name, vendor & version | `PUT` | `/api/v2/{collection}` |
+| Update a descriptor using the UUID | `PUT` | `/api/v2/{collection}/{id}` |
+| Set status of a descriptor using the UUID | `PUT` | `/api/v2/{collection}/{id}` |
+| Delete a descriptor using the naming triplet, i.e., name, vendor & version | `DELETE` | `/api/v2/{collection}` |
+| Delete a descriptor using the UUID | `DELETE` | `/api/v2/{collection}/{id}` |
 
 where {`collection`} is one of `network-services`, `vnfs`, `packages`, `slas/template-descriptors`, `tests`, `nsts`, `policies`, denoting the MongoDB collection of each grouping. More specifically, examples are provided below
 
@@ -24,25 +24,25 @@ where {`collection`} is one of `network-services`, `vnfs`, `packages`, `slas/tem
 To upload a descriptor, you can use
 
 ```sh
-curl -X POST --data-binary @nsd_example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/network-services
+curl -X POST --data-binary @nsd_example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/network-services
 ```
 ```sh
-curl -X POST --data-binary @vnfd_example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/vnfs
+curl -X POST --data-binary @vnfd_example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/vnfs
 ```
 ```sh
-curl -X POST --data-binary @pd_example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/packages
+curl -X POST --data-binary @pd_example.yml -H "Content-type:application/x-yaml"  <base URL>/api/v2/packages
 ```
 ```sh
-curl -X POST --data-binary @sla-template-example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/slas/template-descriptors
+curl -X POST --data-binary @sla-template-example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/slas/template-descriptors
 ```
 ```sh
-curl -X POST --data-binary @test-descriptor-example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/tests
+curl -X POST --data-binary @test-descriptor-example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/tests
 ```
 ```sh
-curl -X POST --data-binary @slice-template-example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/nsts
+curl -X POST --data-binary @slice-template-example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/nsts
 ```
 ```sh
-curl -X POST --data-binary @pld_example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/policies
+curl -X POST --data-binary @pld_example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/policies
 ```
 
 The `Content-Type' header is substantially correlated with the format of the uploaded descriptor. For uploading a .json file, `Content-Type' should be `"Content-type:application/json"`. The uploaded file should be in the current directory and configured in the `--data-binary` field. The descriptor examples, which are mentioned in the examples above, are included in the `samples/` folder.
@@ -52,48 +52,48 @@ The `Content-Type' header is substantially correlated with the format of the upl
 To receive all descriptors you can use
 
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/network-services
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/network-services
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/vnfs
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/vnfs
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/packages
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/packages
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/slas/template-descriptors
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/slas/template-descriptors
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/tests
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/tests
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/nsts
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/nsts
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/policies
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/policies
 ```
 The `Content-Type` header defines the format of the returned response. This header can be configured also as `"Content-type:application/json"`. In order to receive a certain descriptor by its ID, you can use
 
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/network-services/{id}
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/network-services/{id}
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/vnfs/{id}
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/vnfs/{id}
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/packages/{id}
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/packages/{id}
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/slas/template-descriptors/{id}
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/slas/template-descriptors/{id}
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/tests/{id}
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/tests/{id}
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/nsts/{id}
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/nsts/{id}
 ```
 ```sh
-curl -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/policies/{id}
+curl -H "Content-type:application/x-yaml" <base URL>/api/v2/policies/{id}
 ```
 
 where {id} is the 128-bit universally unique identifier (UUID) number that is attached to the descriptor from the 5GTANGO Catalogue and returned as a response as soon as it is uploaded.
@@ -101,28 +101,28 @@ where {id} is the 128-bit universally unique identifier (UUID) number that is at
 
 ### Method PUT
 
-To update a descriptor is similar to the POST method, but it is required that a older version of the descriptor is stored in the Catalogues.
+To update a descriptor is similar to the POST method, but it is required that an older version of the descriptor is stored in the Catalogues.
 
 ```sh
-curl -X PUT --data-binary @nsd_example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/network-services
+curl -X PUT --data-binary @nsd_example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/network-services
 ```
 ```sh
-curl -X PUT --data-binary @vnfd_example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/vnfs
+curl -X PUT --data-binary @vnfd_example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/vnfs
 ```
 ```sh
-curl -X PUT --data-binary @pd_example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/packages
+curl -X PUT --data-binary @pd_example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/packages
 ```
 ```sh
-curl -X PUT --data-binary @sla-template-example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/slas/template-descriptors
+curl -X PUT --data-binary @sla-template-example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/slas/template-descriptors
 ```
 ```sh
-curl -X PUT --data-binary @test-descrtiptor-example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/tests
+curl -X PUT --data-binary @test-descrtiptor-example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/tests
 ```
 ```sh
-curl -X PUT --data-binary @slice-template-example.yml.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/nsts
+curl -X PUT --data-binary @slice-template-example.yml.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/nsts
 ```
 ```sh
-curl -X PUT --data-binary @pld_example.yml -H "Content-type:application/x-yaml" http://localhost:4011/api/catalogues/v2/policies
+curl -X PUT --data-binary @pld_example.yml -H "Content-type:application/x-yaml" <base URL>/api/v2/policies
 ```
 
 ### Method DELETE
@@ -130,25 +130,25 @@ curl -X PUT --data-binary @pld_example.yml -H "Content-type:application/x-yaml" 
 To remove a descriptor by its ID
 
 ```sh
-curl -X DELETE http://localhost:4011/api/catalogues/v2/network-services/{id}
+curl -X DELETE <base URL>/api/v2/network-services/{id}
 ```
 ```sh
-curl -X DELETE http://localhost:4011/api/catalogues/v2/vnfs/{id}
+curl -X DELETE <base URL>/api/v2/vnfs/{id}
 ```
 ```sh
-curl -X DELETE http://localhost:4011/api/catalogues/v2/packages/{id}
+curl -X DELETE <base URL>/api/v2/packages/{id}
 ```
 ```sh
-curl -X DELETE http://localhost:4011/api/catalogues/v2/slas/template-descriptors/{id}
+curl -X DELETE <base URL>/api/v2/slas/template-descriptors/{id}
 ```
 ```sh
-curl -X DELETE http://localhost:4011/api/catalogues/v2/tests/{id}
+curl -X DELETE <base URL>/api/v2/tests/{id}
 ```
 ```sh
-curl -X DELETE http://localhost:4011/api/catalogues/v2/nsts/{id}
+curl -X DELETE <base URL>/api/v2/nsts/{id}
 ```
 ```sh
-curl -X DELETE http://localhost:4011/api/catalogues/v2/policies/{id}
+curl -X DELETE <base URL>/api/v2/policies/{id}
 ```
 
 ## Packages/Arbitrary Files ##
@@ -160,10 +160,10 @@ The API for 5GTANGO packages (tgo-package) and arbitrary files works very simila
 In order to upload a package file or an arbitrary file, you can use
 
 ```sh
-curl -X POST -H "Content-Type: application/zip" -H "Content-Disposition: attachment; filename=5gtango-test-package.tgo" --data-binary @5gtango-test-package.tgo  http://localhost:4011/api/catalogues/v2/tgo-packages
+curl -X POST -H "Content-Type: application/zip" -H "Content-Disposition: attachment; filename=5gtango-test-package.tgo" --data-binary @5gtango-test-package.tgo <base URL>/api/v2/tgo-packages
 ```
 ```sh
-curl -X POST -H "Content-Type: application/octet-stream" -H "Content-Disposition: attachment; filename=MyExample.cfg" --data-binary @MyExample.cfg  http://localhost:4011/api/catalogues/v2/files
+curl -X POST -H "Content-Type: application/octet-stream" -H "Content-Disposition: attachment; filename=MyExample.cfg" --data-binary @MyExample.cfg <base URL>/api/v2/files
 ```
 
 Header 'Content-Type' must be set to 'application/zip' for tgo-packages and `application/octet-stream` for files. Also, the HTTP header 'Content-Disposition' must be set to 'attachment; filename=```name_of_the_package/file```'
@@ -173,26 +173,26 @@ Header 'Content-Type' must be set to 'application/zip' for tgo-packages and `app
 To receive a list of stored packages or files
 
 ```sh
-curl -H "Content-Type: application/x-yaml" http://localhost:4011/api/catalogues/v2/tgo-packages
+curl -H "Content-Type: application/x-yaml" <base URL>/api/v2/tgo-packages
 ```
 ```sh
-curl -H "Content-Type: application/x-yaml" http://localhost:4011/api/catalogues/v2/files
+curl -H "Content-Type: application/x-yaml" <base URL>/api/v2/files
 ```
 Same as above, the header `Content-Type` defines the format of the response and can be configured also as `application/json`. To receive the raw data response of a package/arbitrary file, you can use 
 
 ```sh
-curl -H "Content-Type:application/zip" http://localhost:4011/api/catalogues/v2/tgo-packages/{id}
+curl -H "Content-Type:application/zip" <base URL>/api/v2/tgo-packages/{id}
 ```
 ```sh
-curl -H "Content-Type:application/octet-stream" http://localhost:4011/api/catalogues/v2/files/{id}
+curl -H "Content-Type:application/octet-stream" <base URL>/api/v2/files/{id}
 ```
 where `{id}` is the uuid attached to the package when it is uploaded. Yet, in order to receive only the metadata of the package/arbitrary file, the header `Content-Type` should be configured as `application/json` or `application/x-yaml` as
 
 ```sh
-curl -H "Content-Type:application/x-yaml" http://localhost:4011/api/catalogues/v2/tgo-packages/{id}
+curl -H "Content-Type:application/x-yaml" <base URL>/api/v2/tgo-packages/{id}
 ```
 ```sh
-curl -H "Content-Type:application/x-yaml" http://localhost:4011/api/catalogues/v2/files/{id}
+curl -H "Content-Type:application/x-yaml" <base URL>/api/v2/files/{id}
 ```
 
 ## Method DELETE
@@ -200,10 +200,10 @@ curl -H "Content-Type:application/x-yaml" http://localhost:4011/api/catalogues/v
 To remove a package file by its ID
 
 ```sh
-curl -X DELETE http://localhost:4011/api/catalogues/v2/tgo-packages/{id}
+curl -X DELETE <base URL>/api/v2/tgo-packages/{id}
 ```
 
 The same approach is followed for the upload of arbitrary files
 ```sh
-curl -X DELETE http://localhost:4011/api/catalogues/v2/files/{id}
+curl -X DELETE <base URL>/api/v2/files/{id}
 ```
